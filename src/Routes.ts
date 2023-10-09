@@ -2,6 +2,7 @@ import express from "express";
 
 import Auth from "./auth";
 import validate from "./validate";
+import SearchEngine from "./search-engine";
 
 const Routes = async (router: express.Router) => {
   // check loginStatus
@@ -10,6 +11,9 @@ const Routes = async (router: express.Router) => {
   //user api
   router.post("/login", validate.login, Auth.controllers.login);
   router.post("/signup/register", validate.register, Auth.controllers.signup);
+
+  // crawler
+  router.post("/crawler", SearchEngine.controllers.crawl);
 };
 
 export { Routes };

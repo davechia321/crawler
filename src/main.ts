@@ -10,7 +10,6 @@ import './subscribe/events'
 import { Routes } from "./Routes";
 import { setlog } from "./utils/setlog";
 import config from './config/config';
-import SearchEngine from "./search-engine";
 
 // Get router
 const router: express.Router = express.Router();
@@ -71,7 +70,6 @@ app.use("/api", router);
 connectDatabase(config.DATABASE).then(() => {
   app.listen(config.PORT, () => {
     setlog(`Server listening on ${config.PORT} port`);
-    SearchEngine.controllers.crawl("https://github.com/")
   })
 }).catch((err: any) => {
   setlog(err);
