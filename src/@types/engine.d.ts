@@ -5,12 +5,8 @@ interface ContentsObject {
   externalScore: number
 }
 
-interface ContentsInfoObject {
-  pageID: number
-  score: number
-}
-
 interface WordScoreObject {
   word: string
-  contents: ContentsInfoObject[]
+  pageID: number
+  score: number
 }

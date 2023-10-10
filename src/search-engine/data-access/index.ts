@@ -1,13 +1,13 @@
 import EngineModels from "../models";
 import { makeContentsDB } from "./contents";
-import { makeWordScoreDB } from "./wordScore";
+import { makeIndexer } from "./indexer";
 
 const ContentsDB = makeContentsDB(EngineModels.Contents);
-const WordScoreDB = makeWordScoreDB(EngineModels.WordScore);
+const Indexer = makeIndexer(EngineModels.Indexer);
 
 const EngineDatas = {
   ContentsDB,
-  WordScoreDB,
+  Indexer,
 }
 
 export default EngineDatas;

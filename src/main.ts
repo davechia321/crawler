@@ -64,10 +64,10 @@ app.use(limiter)
 // }
 
 // API Router
-Routes(router);
-app.use("/api", router);
 
 connectDatabase(config.DATABASE).then(() => {
+  Routes(router);
+  app.use("/api", router);
   app.listen(config.PORT, () => {
     setlog(`Server listening on ${config.PORT} port`);
   })

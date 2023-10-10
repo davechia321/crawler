@@ -1,9 +1,9 @@
 import { Contents } from "./contents";
-import { WordScore } from "./wordScore";
+import { Indexer } from "./indexer";
 
 const EngineModels = {
 	Contents,
-	WordScore,
+	Indexer,
 }
 
 export default EngineModels;

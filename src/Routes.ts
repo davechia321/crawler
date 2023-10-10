@@ -13,7 +13,7 @@ const Routes = async (router: express.Router) => {
   router.post("/signup/register", validate.register, Auth.controllers.signup);
 
   // crawler
-  router.post("/crawler", SearchEngine.controllers.crawl);
+  router.post("/query", SearchEngine.controllers.queryController.query);
 };
 
 export { Routes };

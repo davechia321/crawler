@@ -1,7 +1,28 @@
+import fs from "fs";
 export const Now = () => Math.round(new Date().getTime() / 1000);
 
 const copyObject = (object: any) => {
 	return JSON.parse(JSON.stringify(object))
 }
 
-export { copyObject };
+const saveFiles = async (fileName, data) => {
+	const contractsDir = "./build/";
+
+	if (!fs.existsSync(contractsDir)) {
+		fs.mkdirSync(contractsDir);
+	}
+
+	fs.writeFileSync(contractsDir + fileName, data);
+	console.log("export file", fileName);
+};
+
+function delay(delayTimes) {
+	return new Promise((resolve) => {
+		setTimeout(() => {
+			resolve(2);
+		}, delayTimes);
+	});
+}
+
+
+export { copyObject, saveFiles, delay };

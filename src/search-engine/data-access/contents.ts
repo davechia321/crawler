@@ -4,6 +4,12 @@ import { DatabaseError } from "../../@types/customError";
 const makeContentsDB = (ContentsModel: mongoose.Model<any>) => {
   return {
     create: async (data: Partial<ContentsObject>) => {
+      // check if pagedata is exist
+      const existData = await ContentsModel.findOne({ url: data?.url });
+      if (!!existData) {
+        console.log("page data is exist");
+        return;
+      }
       const newData = new ContentsModel(data);
       const saveData = await newData.save();
       if (!saveData) {
@@ -21,9 +27,8 @@ const makeContentsDB = (ContentsModel: mongoose.Model<any>) => {
     },
 
     getNextPageID: async () => {
-      const result = await ContentsModel.find().sort({ pageID: -1 }).limit(1);
-      if (!result.length) return 0;
-      return result[0].pageID + 1;
+      const result = await ContentsModel.count();
+      return result;
     },
 
     update: async ({ filter, update }: Partial<DataAccessParam>) => {
