@@ -2,6 +2,7 @@ import { getErrorCode } from "../../utils/platform";
 import { setlog } from "../../utils/setlog";
 import services from "../services";
 import EngineDatas from "../data-access";
+import { getStableKey } from "../../utils";
 
 const crawlController = {}
 const indexerController = {}
@@ -18,7 +19,7 @@ const queryController = {
                 // find urls related Token;
                 const pages = await EngineDatas.Indexer.findWithSort({
                     filter: {
-                        word: token
+                        word: getStableKey(token)
                     }
                 });
                 pages.forEach(page => {

@@ -10,7 +10,7 @@ describe('search', () => {
         var res = await chai.request(server)
             .post('/api/query')
             .send({
-                queryText: "If you need the cdef version of a method, you can have a def version th",
+                queryText: "On further research, I found that the flink functions are executed ",
             });
 
         console.log("result :: ", res.body)

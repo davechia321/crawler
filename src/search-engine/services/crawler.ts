@@ -38,7 +38,7 @@ const crawlService = {
             const pageData = fs.readFileSync('./build/pages/pages' + id, 'utf8');
             const urls = JSON.parse(fs.readFileSync('./build/list.json', "utf8"));
             const url = urls[id];
-            const nextPageID = await EngineDatas.ContentsDB.getNextPageID();
+            const nextPageID = id// await EngineDatas.ContentsDB.getNextPageID();
 
             await EngineDatas.ContentsDB.create({
                 pageID: nextPageID,

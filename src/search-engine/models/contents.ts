@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 const Schema = mongoose.Schema;
 
 const contents = new Schema({
-  pageID: { type: Number, required: true },
+  pageID: { type: Number, required: true, unique: true },
 
   url: { type: String, default: "" },
   contents: { type: String, default: "" },

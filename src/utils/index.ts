@@ -24,5 +24,13 @@ function delay(delayTimes) {
 	});
 }
 
+function getStableKey(s) {
+	switch (s) {
+		case "constructor":
+			return "construtor1"
+		default:
+			return s
+	}
+}
 
-export { copyObject, saveFiles, delay };
+export { copyObject, saveFiles, delay, getStableKey };
