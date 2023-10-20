@@ -15,8 +15,8 @@ const indexerService = {
             return;
         }
         const pageDom = cheerLoad(pageData.contents);
-        const headerText = pageDom('header').text()?.replace(/\n+/g, '').replace(/\{|\}/g, ' ')
-        const pageText = (pageDom('body').text())?.replace(/\n+/g, '').replace(/\{|\}/g, ' ')
+        const headerText = pageDom('header').text()?.replace(/\n+/g, '').replace(/\{|\}/g, ' ').replace(/=/g, ' ')
+        const pageText = (pageDom('body').text())?.replace(/\n+/g, '').replace(/\{|\}/g, ' ').replace(/=/g, ' ')
         // console.log(headerText);
 
         // tokenize
@@ -38,7 +38,7 @@ const indexerService = {
             try {
                 await EngineDatas.Indexer.create({
                     word: token,
-                    score: counts[token],
+                    score: counts[String(token)],
                     pageID: id
                 })
             } catch (error) {
